@@ -6,7 +6,7 @@ Problem: Student implements CLI logic directly in executable without encapsulati
 
 ### Comment: 
 
-```
+<pre>
 Prefer to encapsulate CLI logic into a class. For example the only code in your bin executable should be:
 
 ```ruby
@@ -32,6 +32,7 @@ end
 
 The code in your bin would generally just go in call.
 ```
+</pre>
 
 ## 2. Instantiating `board` with `Array.new`
 
