@@ -186,3 +186,29 @@ the_even_number = [1,2,3].detect do |i|
 end
 ```
 </pre>
+
+## 10. Avoid calling `Game#won?` twice in `Game#winner`
+
+### Problem
+
+Students will make two calls to `Game#won?`, once to figure out if the game has been won, and once to get the winning combination to order to return the token or player in that position.
+
+```ruby
+def winner
+  !won? || draw? ? nil : @board.cells[won?.first]
+end
+```
+
+### Comment
+
+<pre>
+Instead of calling `Game#won?` twice, consider using an if statement assignment. For example:
+
+```ruby
+if won = won?
+  board.cells[won.first]
+end
+```
+
+If `won?` returns true then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
+</pre>
