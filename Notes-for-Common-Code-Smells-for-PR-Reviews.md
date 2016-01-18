@@ -35,13 +35,15 @@ The code in your bin would generally just go in call.
 
 ## 2. Instantiating `board` with `Array.new`
 
-  Problem: 
+Problem: 
 
-    Student uses `board = [" ", " ", etc] to create the board array in the `#reset!` method.
+Student uses `board = [" ", " ", etc] to create the board array in the `#reset!` method.
 
-  Comment: 
+Comment: 
 
-    Another way to instantiate an Array with `i` values is `Array.new(9, " ")` ([Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)) where `9` is the amount of elements in the array and `" "` is the value for the elements. It's more concise and will prevent errors from typing `" "`.
+<pre>
+Another way to instantiate an Array with `i` values is `Array.new(9, " ")` ([Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)) where `9` is the amount of elements in the array and `" "` is the value for the elements. It's more concise and will prevent errors from typing `" "`.
+</pre>
 
 ## 3. Not using implicit return values
 
