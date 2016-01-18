@@ -136,3 +136,53 @@ Note: Pay attention to a student not using `self.reset!` in `Board#initialize` a
     Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-3F) or [`Integer#odd?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-odd-3F)
 
     `@board.turn_count.even? ? @player_1 : @player_2`
+
+## 9. Not using `detect` or returning out of `Game#won?` loop.
+
+### Problem:
+
+Student will use `each` or any other iterator but then `return` based on an `if` statement within the loop to find who has won. For example:
+
+```ruby
+def won?
+  winning_combo = nil
+  WIN_COMBINATIONS.each do |combo|
+    position_1 = @board.cells[combo[0]]
+    position_2 = @board.cells[combo[1]]
+    position_3 = @board.cells[combo[2]]
+
+    if(position_1 == "X" && position_2 == "X" && position_3 == "X" || position_1 == "O" && position_2 == "O" && position_3 == "O")
+      winning_combo = combo
+    end
+  end
+  winning_combo 
+end
+```
+
+### Comment
+
+<pre>
+You should never `return` from within a loop. If you need a return value from within a loop you need to use a higher level iterator or some sort of local variable. 
+
+Consider this solution to a simpler problem of finding the even number in an array.
+
+```ruby
+the_even_number = nil
+[1,2,3].each do |i|
+  if i.even?
+    the_even_number = i
+  end
+end
+the_even_number
+```
+
+Instead of returning from within that loop, we flip the switch local variable `the_even_number` to the element in the array that made the if statement true. Then we leave `the_even_number` as the last line to ensure the return value. If no even numbers are present, `the_even_number` will remain nil.
+
+But better, let's just use [`Enumerable#detect`](http://ruby-doc.org/core-2.2.3/Enumerable.html#method-i-detect)
+
+```ruby
+the_even_number = [1,2,3].detect do |i|
+  i.even?
+end
+```
+</pre>
