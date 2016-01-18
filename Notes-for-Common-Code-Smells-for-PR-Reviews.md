@@ -45,6 +45,10 @@ Comment:
 Another way to instantiate an Array with `i` values is `Array.new(9, " ")` ([Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)) where `9` is the amount of elements in the array and `" "` is the value for the elements. It's more concise and will prevent errors from typing `" "`.
 </pre>
 
+Note: Pay attention to a student not using `self.reset!` in `Board#initialize` and reimplemting their logic as demonstrated below
+
+![Not using self.reset](https://dl.dropboxusercontent.com/s/a3izf0787j7bzow/2016-01-18%20at%2012.03%20PM.png)
+
 ## 3. Not using implicit return values
 
   Problem: 
