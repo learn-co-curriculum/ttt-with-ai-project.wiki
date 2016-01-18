@@ -8,28 +8,28 @@ Problem: Student implements CLI logic directly in executable without encapsulati
 
 Prefer to encapsulate CLI logic into a class. For example the only code in your bin executable should be:
 
-    ```ruby
-    #!/usr/bin/env ruby
-           
-    require_relative '../config/environment'
+```ruby
+#!/usr/bin/env ruby
+       
+require_relative '../config/environment'
 
-    TicTacToeCLI.new.call
-    ```
+TicTacToeCLI.new.call
+```
 
-    And then you'd have a file: `lib/tic_tac_toe_cli.rb` with:
+And then you'd have a file: `lib/tic_tac_toe_cli.rb` with:
 
-    ```ruby
-    class TicTacToeCLI
-      def initialize
-      end
+```ruby
+class TicTacToeCLI
+  def initialize
+  end
 
-      def call
-       # Your game logic
-      end
-    end
-    ```
+  def call
+   # Your game logic
+  end
+end
+```
 
-    The code in your bin would generally just go in call.
+The code in your bin would generally just go in call.
 
 ## 2. Instantiating `board` with `Array.new`
 
