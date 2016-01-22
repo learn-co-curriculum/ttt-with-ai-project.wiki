@@ -44,7 +44,7 @@ Student uses `board = [" ", " ", etc] to create the board array in the `#reset!`
 ### Comment: 
 
 <pre>
-Another way to instantiate an Array with `i` values is `Array.new(9, " ")` ([Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)) where `9` is the number of elements in the array and `" "` is the value for the elements. It's more concise and will prevent errors from typing `" "`.
+Another way to instantiate an Array with `i` values is `Array.new(9, " ")` (see [Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)), where `9` is the number of elements in the array and `" "` is the default value for the elements. It's more concise and will prevent errors from repeatedly typing `" "`.
 </pre>
 
 Note: Pay attention to a student not using `self.reset!` in `Board#initialize` and reimplementing their logic as demonstrated below
