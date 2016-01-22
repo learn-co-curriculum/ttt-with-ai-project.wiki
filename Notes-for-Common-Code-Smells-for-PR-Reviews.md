@@ -32,7 +32,7 @@ class TicTacToeCLI
 end
 ```
 
-The code in your bin would generally just go in call.
+The code in your bin would generally just go in `call`.
 </pre>
 
 ## 2. Instantiating `board` with `Array.new`
