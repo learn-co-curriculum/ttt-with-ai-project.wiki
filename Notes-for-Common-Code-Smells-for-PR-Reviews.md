@@ -9,7 +9,7 @@ Student implements CLI logic directly in executable without encapsulating into c
 ### Comment: 
 
 <pre>
-Prefer to encapsulate CLI logic into a class. For example the only code in your bin executable should be:
+Prefer to encapsulate CLI logic into a class. For example, the only code in your bin executable should be:
 
 ```ruby
 #!/usr/bin/env ruby
