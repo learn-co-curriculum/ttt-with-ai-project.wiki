@@ -259,3 +259,17 @@ end
 ```
 have been included in your class through the `attr_accessor`.
 </pre>
+
+## 13. Student checks criteria for `#valid_move?` separately
+
+### Problem:
+
+Student uses `if` statement, possibly with explicit boolean returns, to check the criteria for `#valid_move?`
+
+### Comment:
+<pre>
+Use and operator `&&` to combine multiple logical expressions and utilize their implicit return value.
+```
+(1..9).include?(input.to_i) && !taken(input)
+```
+</pre>
