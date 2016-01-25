@@ -273,3 +273,21 @@ Use and operator `&&` to combine multiple logical expressions and utilize their 
 (1..9).include?(input.to_i) && !taken(input)
 ```
 </pre>
+
+## 14. Using local variables to store return values
+
+### Problem:
+
+Student uses intermediate local variable (esp `#move` method) to store return value instead of just return implicit value of expression.
+
+### Comment:
+
+<pre>
+You don't need to store your return value in a local variable; just utilize the implicit return value of the expression.
+```
+def move(token, board)
+  puts "Where would you like to move?"
+  gets.chomp
+end
+```
+</pre>
