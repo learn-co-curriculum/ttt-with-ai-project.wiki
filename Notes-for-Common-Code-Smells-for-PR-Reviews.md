@@ -224,3 +224,15 @@ end
 
 If `won?` returns true then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
 </pre>
+
+## 11. CLI code co-mingled with project
+
+### Problem:
+
+Student has appropriately short bin file, but calls places CLI logic in Game class
+
+
+### Comment:
+<pre>
+Great bin file, short length is ideal. However, we would prefer to see the CLI logic separated from the game logic in its own class (e.g. TicTacToeCLI). Splitting the interface from the implementation of the game allows for multiple interfaces (e.g. a web app) without requiring changes to the game code.
+</pre>
