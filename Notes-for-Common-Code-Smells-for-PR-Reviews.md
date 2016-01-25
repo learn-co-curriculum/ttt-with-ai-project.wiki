@@ -236,3 +236,26 @@ Student has appropriately short bin file, but calls places CLI logic in Game cla
 <pre>
 Great bin file, short length is ideal. However, we would prefer to see the CLI logic separated from the game logic in its own class (e.g. TicTacToeCLI). Splitting the interface from the implementation of the game allows for multiple interfaces (e.g. a web app) without requiring changes to the game code.
 </pre>
+
+## 12. attr_accessor duplicate methods
+
+### Problem:
+
+Student uses attr_accessor, but redefines the methods in the class.
+
+### Comment:
+<pre>
+With `attr_accessor :cells`, this method is not needed. `attr_accessor` is a macro that automatically adds both the setter method and the getter method to your class for the selected attribute. In this case, both
+```
+def cells
+  @cells
+end
+```
+and
+```
+def cells=(cells)
+  @cells = cells
+end
+```
+have been included in your class through the `attr_accessor`.
+</pre>
