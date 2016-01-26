@@ -302,4 +302,5 @@ In `#valid_move?`, student checks validity of selected position using two differ
 ### Comment:
 <pre>
 You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
+`position.between?(1,9)`
 </pre>
