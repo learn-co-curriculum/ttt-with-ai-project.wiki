@@ -291,3 +291,13 @@ def move(token, board)
 end
 ```
 </pre>
+
+## 15. Using two separate conditions for integer range
+
+### Problem: In `#valid_move?`, student checks validity of selected position using two different integer checks:
+`position.to_i > 0 && position.to_i < 10`
+
+### Comment:
+<pre>
+You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
+</pre>
