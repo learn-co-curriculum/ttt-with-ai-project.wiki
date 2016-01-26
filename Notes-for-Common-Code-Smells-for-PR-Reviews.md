@@ -294,7 +294,9 @@ end
 
 ## 15. Using two separate conditions for integer range
 
-### Problem: In `#valid_move?`, student checks validity of selected position using two different integer checks:
+### Problem: 
+
+In `#valid_move?`, student checks validity of selected position using two different integer checks:
 `position.to_i > 0 && position.to_i < 10`
 
 ### Comment:
