@@ -59,11 +59,19 @@ Student uses `board = [" ", " ", etc] to create the board array in the `#reset!`
 Another way to instantiate an Array with `i` values is `Array.new(9, " ")` (see [Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)), where `9` is the number of elements in the array and `" "` is the default value for the elements. It's more concise and will prevent errors from repeatedly typing `" "`.
 </pre>
 
-Note: Pay attention to a student not using `self.reset!` in `Board#initialize` and reimplementing their logic as demonstrated below
+## 4. Reimplementing `reset!` method
 
-![Not using self.reset](https://dl.dropboxusercontent.com/s/a3izf0787j7bzow/2016-01-18%20at%2012.03%20PM.png)
+### Problem
 
-## 4. Not using implicit return values
+Student reimplements same logic already present in `reset!` method to initialize board
+
+### Comment:
+
+<pre>
+I would just call `self.reset!` here and delegate to that method to create the default empty board.
+</pre>
+
+## 5. Not using implicit return values
 
 ### Problem: 
 
@@ -75,7 +83,7 @@ Student explicitly returns the truthyness of a boolean expression.
 
 Prefer implicit return values of boolean statements.
 
-## 5. Boolean ternary return values
+## 6. Boolean ternary return values
 
 ### Problem:
 
@@ -91,7 +99,7 @@ Use the implicit boolean return value of the expression instead of adding the te
 `cells.none? {|cell| cell == " " || cell == nil}`
 </pre>
 
-## 6. Use `!` negation to control the boolean return value.
+## 7. Use `!` negation to control the boolean return value.
 
 ### Problem:
 
@@ -107,7 +115,7 @@ Reverse (or negate) the boolean with the `!` (bang) operator.
 `!cells.detect? {|cell| cell == " " || cell == nil}`
 </pre>
 
-## 7. Not using `all?` for `#full?`
+## 8. Not using `all?` for `#full?`
 
 ### Problem: 
 
@@ -125,7 +133,7 @@ Use the most expressive and efficient iterator for a problem. `Board#full?` is a
 This is also more efficient in that the loop will stop after the iteration for which a cell is not empty.
 </pre>
 
-## 8. Not using `#count?` for `Board#turn_count`
+## 9. Not using `#count?` for `Board#turn_count`
 
 ### Problem:
 
@@ -145,7 +153,7 @@ end
 ```
 </pre>
 
-## 9. Using `%` for `Game#current_player`
+## 10. Using `%` for `Game#current_player`
 
 ### Problem:
 
@@ -161,7 +169,7 @@ Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-
 `@board.turn_count.even? ? @player_1 : @player_2`
 </pre>
 
-## 10. Not using `detect` or returning out of `Game#won?` loop.
+## 11. Not using `detect` or returning out of `Game#won?` loop.
 
 ### Problem:
 
@@ -211,7 +219,7 @@ end
 ```
 </pre>
 
-## 11. Avoid calling `Game#won?` twice in `Game#winner`
+## 12. Avoid calling `Game#won?` twice in `Game#winner`
 
 ### Problem:
 
@@ -237,7 +245,7 @@ end
 If `won?` returns true, then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
 </pre>
 
-## 12. attr_accessor duplicate methods
+## 13. attr_accessor duplicate methods
 
 ### Problem:
 
@@ -260,7 +268,7 @@ end
 have been included in your class through the `attr_accessor`.
 </pre>
 
-## 13. Student checks criteria for `#valid_move?` separately
+## 14. Student checks criteria for `#valid_move?` separately
 
 ### Problem:
 
@@ -274,7 +282,7 @@ Use and operator `&&` to combine multiple logical expressions and utilize their 
 ```
 </pre>
 
-## 14. Using local variables to store return values
+## 15. Using local variables to store return values
 
 ### Problem:
 
@@ -292,7 +300,7 @@ end
 ```
 </pre>
 
-## 15. Using two separate conditions for integer range
+## 16. Using two separate conditions for integer range
 
 ### Problem: 
 
