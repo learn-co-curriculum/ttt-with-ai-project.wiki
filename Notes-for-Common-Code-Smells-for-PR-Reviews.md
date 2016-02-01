@@ -35,7 +35,19 @@ end
 The code in your bin would generally just go in `call`.
 </pre>
 
-## 2. Instantiating `board` with `Array.new`
+## 2. CLI code co-mingled with project
+
+### Problem:
+
+Student has appropriately short bin file, but calls places CLI logic in Game class
+
+
+### Comment:
+<pre>
+Great bin file, short length is ideal. However, we would prefer to see the CLI logic separated from the game logic in its own class (e.g. TicTacToeCLI). Splitting the interface from the implementation of the game allows for multiple interfaces (e.g. a web app) without requiring changes to the game code.
+</pre>
+
+## 3. Instantiating `board` with `Array.new`
 
 ### Problem: 
 
@@ -51,7 +63,7 @@ Note: Pay attention to a student not using `self.reset!` in `Board#initialize` a
 
 ![Not using self.reset](https://dl.dropboxusercontent.com/s/a3izf0787j7bzow/2016-01-18%20at%2012.03%20PM.png)
 
-## 3. Not using implicit return values
+## 4. Not using implicit return values
 
 ### Problem: 
 
@@ -63,7 +75,7 @@ Student explicitly returns the truthyness of a boolean expression.
 
 Prefer implicit return values of boolean statements.
 
-## 4. Boolean ternary return values
+## 5. Boolean ternary return values
 
 ### Problem:
 
@@ -79,7 +91,7 @@ Use the implicit boolean return value of the expression instead of adding the te
 `cells.none? {|cell| cell == " " || cell == nil}`
 </pre>
 
-## 5. Use `!` negation to control the boolean return value.
+## 6. Use `!` negation to control the boolean return value.
 
 ### Problem:
 
@@ -95,7 +107,7 @@ Reverse (or negate) the boolean with the `!` (bang) operator.
 `!cells.detect? {|cell| cell == " " || cell == nil}`
 </pre>
 
-## 6. Not using `all?` for `#full?`
+## 7. Not using `all?` for `#full?`
 
 ### Problem: 
 
@@ -113,7 +125,7 @@ Use the most expressive and efficient iterator for a problem. `Board#full?` is a
 This is also more efficient in that the loop will stop after the iteration for which a cell is not empty.
 </pre>
 
-## 7. Not using `#count?` for `Board#turn_count`
+## 8. Not using `#count?` for `Board#turn_count`
 
 ### Problem:
 
@@ -133,7 +145,7 @@ end
 ```
 </pre>
 
-## 8. Using `%` for `Game#current_player`
+## 9. Using `%` for `Game#current_player`
 
 ### Problem:
 
@@ -149,7 +161,7 @@ Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-
 `@board.turn_count.even? ? @player_1 : @player_2`
 </pre>
 
-## 9. Not using `detect` or returning out of `Game#won?` loop.
+## 10. Not using `detect` or returning out of `Game#won?` loop.
 
 ### Problem:
 
@@ -199,7 +211,7 @@ end
 ```
 </pre>
 
-## 10. Avoid calling `Game#won?` twice in `Game#winner`
+## 11. Avoid calling `Game#won?` twice in `Game#winner`
 
 ### Problem:
 
@@ -223,18 +235,6 @@ end
 ```
 
 If `won?` returns true, then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
-</pre>
-
-## 11. CLI code co-mingled with project
-
-### Problem:
-
-Student has appropriately short bin file, but calls places CLI logic in Game class
-
-
-### Comment:
-<pre>
-Great bin file, short length is ideal. However, we would prefer to see the CLI logic separated from the game logic in its own class (e.g. TicTacToeCLI). Splitting the interface from the implementation of the game allows for multiple interfaces (e.g. a web app) without requiring changes to the game code.
 </pre>
 
 ## 12. attr_accessor duplicate methods
