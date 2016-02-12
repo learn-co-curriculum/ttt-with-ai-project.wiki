@@ -320,7 +320,7 @@ You can simplify checking the valid integer range, and make it more semantic, by
 Student submits pull request with over 500 files changed because the `.bundle` directory was included.
 
 ### Comment:
-
+__Be sure to change both references to 'student' to the correct username.__
 <pre>
 Hi @student. There were some extra files included in your submission that make it difficult to review your code. Could you remove the `.bundle` directory and resubmit?
 Alternatively, you can add me as a collaborator to your repo and I'll take care of it for you.
