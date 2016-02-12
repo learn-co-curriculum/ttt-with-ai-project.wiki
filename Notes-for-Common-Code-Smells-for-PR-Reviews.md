@@ -312,3 +312,20 @@ In `#valid_move?`, student checks validity of selected position using two differ
 You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
 `position.between?(1,9)`
 </pre>
+
+## 17. Including `.bundle` directory
+
+### Problem:
+
+Student submits pull request with over 500 files changed because the `.bundle` directory was included.
+
+### Comment:
+
+<pre>
+Hi @student. There were some extra files included in your submission that make it difficult to review your code. Could you remove the `.bundle` directory and resubmit?
+Alternatively, you can add me as a collaborator to your repo and I'll take care of it for you.
+
+* Visit https://github.com/@student/ttt-with-ai-project-v-000/settings/collaboration and add `randallreedjr` in the 'Collaborator' section.
+
+Thanks!
+</pre>
