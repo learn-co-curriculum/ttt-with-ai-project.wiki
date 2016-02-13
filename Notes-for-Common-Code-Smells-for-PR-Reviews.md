@@ -77,11 +77,13 @@ I would just call `self.reset!` here and delegate to that method to create the d
 
 Student explicitly returns the truthyness of a boolean expression.
 
-`return cells.detect {|cell| cell == " " || cell == nil}`
+`taken?(input) == true`
 
 ### Comment: 
 
-Prefer implicit return values of boolean statements.
+<pre>
+Avoid equality comparisons with boolean literals, relying instead on the implicit return value of the boolean expression.
+</pre>
 
 ## 6. Boolean ternary return values
 
