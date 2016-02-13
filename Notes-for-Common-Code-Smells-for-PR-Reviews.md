@@ -293,7 +293,7 @@ Student uses intermediate local variable (esp `#move` method) to store return va
 <pre>
 You don't need to store your return value in a local variable; just utilize the implicit return value of the expression.
 ```
-def move(token, board)
+def move(board)
   puts "Where would you like to move?"
   gets.chomp
 end
