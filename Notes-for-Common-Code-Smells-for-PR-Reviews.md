@@ -329,3 +329,15 @@ Alternatively, you can add me as a collaborator to your repo and I'll take care 
 
 Thanks!
 </pre>
+
+## 18. Excessive whitespace
+
+### Problem:
+
+Student leaves excessive whitespace at the end of a file
+
+### Comment:
+
+<pre>
+Look at all this whitespace... ![So much room for activities!](http://i.giphy.com/yrFrXTTTcHIY0.gif)
+</pre>
