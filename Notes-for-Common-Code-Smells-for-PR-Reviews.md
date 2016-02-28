@@ -324,12 +324,7 @@ Student submits pull request with over 500 files changed because the `.bundle` d
 ### Comment:
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
-Hi @student. There were some extra files included in your submission that make it difficult to review your code. Could you remove the `.bundle` directory and resubmit?
-Alternatively, you can add me as a collaborator to your repo and I'll take care of it for you.
-
-* Visit https://github.com/@student/ttt-with-ai-project-v-000/settings/collaboration and add `randallreedjr` in the 'Collaborator' section.
-
-Thanks!
+Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
 </pre>
 
 ## 18. Excessive whitespace
