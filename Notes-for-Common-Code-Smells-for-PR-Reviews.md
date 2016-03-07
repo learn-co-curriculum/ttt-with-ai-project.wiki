@@ -96,7 +96,7 @@ Student constructs a ternary that returns `true` or `false`.
 ### Comment:
 
 <pre>
-Use the implicit boolean return value of the expression instead of adding the ternary. 
+Avoid using the ternary operator to return `true` and `false`. Instead, rely on the implicit boolean return value of the expression. 
 
 `cells.none? {|cell| cell == " " || cell == nil}`
 </pre>
