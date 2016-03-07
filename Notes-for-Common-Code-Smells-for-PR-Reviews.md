@@ -338,3 +338,15 @@ Student leaves excessive whitespace at the end of a file
 <pre>
 Look at all this whitespace... ![So much room for activities!](http://i.giphy.com/yrFrXTTTcHIY0.gif)
 </pre>
+
+## 19. Explaining distributing negation
+
+### Problem:
+
+Student writes code utilizing bang operator that would be clearer if negation was distributed.
+
+### Comment:
+<pre>
+We can simplify this method by distributing the negation. This might be a little confusing, but `!(a || b)` <=> `!a && !b` (this property is one of [DeMorgan's Laws](https://en.wikipedia.org/wiki/De_Morgan%27s_laws)).
+</pre>
+Also provide a code example.
