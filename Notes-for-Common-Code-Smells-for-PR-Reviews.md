@@ -117,7 +117,7 @@ Reverse (or negate) the boolean with the `!` (bang) operator.
 `!cells.detect? {|cell| cell == " " || cell == nil}`
 </pre>
 
-## 8. Not using `all?` for `#full?`
+## 8. Not using `#all?` for `#full?`
 
 ### Problem: 
 
@@ -135,7 +135,7 @@ Use the most expressive and efficient iterator for a problem. `Board#full?` is a
 This is also more efficient in that the loop will stop after the iteration for which a cell is not empty.
 </pre>
 
-## 9. Not using `#count?` for `Board#turn_count`
+## 9. Not using `#count` for `Board#turn_count`
 
 ### Problem:
 
