@@ -278,7 +278,7 @@ Student uses `if` statement, possibly with explicit boolean returns, to check th
 
 ### Comment:
 <pre>
-Use and operator `&&` to combine multiple logical expressions and utilize their implicit return value.
+Use 'and' operator (`&&`) to combine multiple logical expressions and utilize their implicit return value.
 ```
 (1..9).include?(input.to_i) && !taken(input)
 ```
