@@ -85,6 +85,12 @@ Student explicitly returns the truthyness of a boolean expression.
 Avoid equality comparisons with boolean literals, relying instead on the implicit return value of the boolean expression.
 </pre>
 
+OR
+
+<pre>
+Avoid returning boolean literals from `if` statements, relying instead on the implicit return value of the boolean expression.
+</pre>
+
 ## 6. Boolean ternary return values
 
 ### Problem:
