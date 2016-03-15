@@ -147,7 +147,7 @@ This is also more efficient in that the loop will stop after the iteration for w
 
 Student uses anything besides `Array#count?` to implement `Board#turn_count`
 
-`cells.select {|cell| cell == "O" || cell == "X"}.count`
+`cells.select { |cell| cell == "X" || cell == "O" }.count`
 
 ### Comment:
 
