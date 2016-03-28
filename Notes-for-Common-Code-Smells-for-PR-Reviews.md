@@ -356,3 +356,28 @@ Student writes code utilizing bang operator that would be clearer if negation wa
 We can simplify this method by distributing the negation. This might be a little confusing, but `!(a || b)` <=> `!a && !b` (this property is one of [DeMorgan's Laws](https://en.wikipedia.org/wiki/De_Morgan%27s_laws)).
 </pre>
 Also provide a code example.
+
+## 20. Class instance variables
+
+### Problem:
+
+Student initializes an instance variable with class-level scope.
+
+<pre>
+class Board
+  attr_accessor :cells
+  @cells=[]
+  def initialize
+    reset!
+  end
+  ...
+end
+</pre>
+
+
+### Comment:
+<pre>
+Initializing `@cells` outside of an instance method context makes this a 'class instance variable' instead of a typical instance variable, which is probably not what you intended here. Class instance variables are only accessible through class methods. Instead, initialize your variable in the `initialize` or `reset` method.
+
+See this [Ruby Monk explanation](https://rubymonk.com/learning/books/4-ruby-primer-ascent/chapters/45-more-classes/lessons/113-class-variables#magic_block-4477) for more details.
+</pre>
