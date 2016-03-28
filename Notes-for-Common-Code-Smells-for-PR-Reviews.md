@@ -156,7 +156,7 @@ Use the highest level and most expressive iterator possible to solve a problem. 
 
 ```ruby
 def turn_count
-  cells.count {|cell| cell == "O" || cell == "X"}
+  cells.count { |cell| cell == "X" || cell == "O" }
 end
 ```
 </pre>
