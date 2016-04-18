@@ -1,6 +1,6 @@
 # Common Code Smells in TTT with AI Project
 
-## Specific
+## bin/tictactoe
 
 ### Missing CLI Class
 
@@ -53,19 +53,7 @@ Great bin file, short length is ideal. However, we would prefer to see the CLI l
 
 ---
 
-### Instantiating `board` with `Array.new` in `reset!`
-
-#### Problem: 
-
-Student uses `board = [" ", " ", etc] to create the board array in the `#reset!` method.
-
-#### Comment: 
-
-<pre>
-Another way to instantiate an Array with `i` values is `Array.new(9, " ")` (see [Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)), where `9` is the number of elements in the array and `" "` is the default value for the elements. It's more concise and will prevent errors from repeatedly typing `" "`.
-</pre>
-
----
+## board.rb
 
 ### Reimplementing `reset!` method in `Board#new`
 
@@ -77,6 +65,20 @@ Student reimplements same logic already present in `reset!` method to initialize
 
 <pre>
 I would just call `self.reset!` here and delegate to that method to create the default empty board.
+</pre>
+
+---
+
+### Instantiating `board` with `Array.new` in `Board#reset!`
+
+#### Problem: 
+
+Student uses `board = [" ", " ", etc] to create the board array in the `#reset!` method.
+
+#### Comment: 
+
+<pre>
+Another way to instantiate an Array with `i` values is `Array.new(9, " ")` (see [Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)), where `9` is the number of elements in the array and `" "` is the default value for the elements. It's more concise and will prevent errors from repeatedly typing `" "`.
 </pre>
 
 ---
@@ -139,7 +141,7 @@ input.to_i.between?(1,9) && !taken(input)
 
 ---
 
-### Using two separate conditions for integer range in Board#valid_move?
+### Using two separate conditions for integer range in `Board#valid_move?`
 
 #### Problem: 
 
