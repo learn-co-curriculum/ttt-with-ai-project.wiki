@@ -1,12 +1,14 @@
 # Common Code Smells in TTT with AI Project
 
-## 1. Missing CLI Class
+## Specific
 
-### Problem: 
+### Missing CLI Class
+
+#### Problem: 
 
 Student implements CLI logic directly in executable without encapsulating into class.
 
-### Comment: 
+#### Comment: 
 
 <pre>
 Prefer to encapsulate CLI logic into a class. For example, the only code in your bin executable should be:
@@ -35,103 +37,59 @@ end
 The code in your bin would generally just go in `call`.
 </pre>
 
-## 2. CLI code co-mingled with project
+---
 
-### Problem:
+### CLI code co-mingled with project
+
+#### Problem:
 
 Student has appropriately short bin file, but calls places CLI logic in Game class
 
 
-### Comment:
+#### Comment:
 <pre>
 Great bin file, short length is ideal. However, we would prefer to see the CLI logic separated from the game logic in its own class (e.g. TicTacToeCLI). Splitting the interface from the implementation of the game allows for multiple interfaces (e.g. a web app) without requiring changes to the game code.
 </pre>
 
-## 3. Instantiating `board` with `Array.new`
+---
 
-### Problem: 
+### Instantiating `board` with `Array.new` in `reset!`
+
+#### Problem: 
 
 Student uses `board = [" ", " ", etc] to create the board array in the `#reset!` method.
 
-### Comment: 
+#### Comment: 
 
 <pre>
 Another way to instantiate an Array with `i` values is `Array.new(9, " ")` (see [Array.new](http://ruby-doc.org/core-2.2.0/Array.html#method-c-new)), where `9` is the number of elements in the array and `" "` is the default value for the elements. It's more concise and will prevent errors from repeatedly typing `" "`.
 </pre>
 
-## 4. Reimplementing `reset!` method
+---
 
-### Problem
+### Reimplementing `reset!` method in `Board#new`
+
+#### Problem
 
 Student reimplements same logic already present in `reset!` method to initialize board
 
-### Comment:
+#### Comment:
 
 <pre>
 I would just call `self.reset!` here and delegate to that method to create the default empty board.
 </pre>
 
-## 5. Not using implicit return values
+---
 
-### Problem: 
+### Not using `#all?` for `Board#full?`
 
-Student explicitly returns the truthyness of a boolean expression.
-
-`taken?(input) == true`
-
-### Comment: 
-
-<pre>
-Avoid equality comparisons with boolean literals, relying instead on the implicit return value of the boolean expression.
-</pre>
-
-OR
-
-<pre>
-Avoid returning boolean literals from `if` statements, relying instead on the implicit return value of the boolean expression.
-</pre>
-
-## 6. Boolean ternary return values
-
-### Problem:
-
-Student constructs a ternary that returns `true` or `false`.
-
-`cells.none? {|cell| cell == " " || cell == nil} ? true : false`
-
-### Comment:
-
-<pre>
-Avoid using the ternary operator to return `true` and `false`. Instead, rely on the implicit boolean return value of the expression. 
-
-`cells.none? {|cell| cell == " " || cell == nil}`
-</pre>
-
-## 7. Use `!` negation to control the boolean return value.
-
-### Problem:
-
-Student writes an expression that returns true when they want false and false when they want true and negates it with ternary or if statements.
-
-`cells.detect? {|cell| cell == " " || cell == nil} ? false : true`
-
-### Comment:
-
-<pre>
-Reverse (or negate) the boolean with the `!` (bang) operator.
-
-`!cells.detect? {|cell| cell == " " || cell == nil}`
-</pre>
-
-## 8. Not using `#all?` for `#full?`
-
-### Problem: 
+#### Problem: 
 
 Student implements `Board#full?` with anything besides the `all?` iterator.
 
 `!cells.detect? {|cell| cell == " " || cell == nil}`
 
-### Comment:
+#### Comment:
 
 <pre>
 Use the most expressive and efficient iterator for a problem. `Board#full?` is asking if all elements are not empty strings. You can use logic that is symmetrical to those semantics with the [`#all?`](http://ruby-doc.org/core-2.2.3/Enumerable.html#method-i-all-3F) iterator.
@@ -141,15 +99,17 @@ Use the most expressive and efficient iterator for a problem. `Board#full?` is a
 This is also more efficient in that the loop will stop after the iteration for which a cell is not empty.
 </pre>
 
-## 9. Not using `#count` for `Board#turn_count`
+---
 
-### Problem:
+### Not using `#count` for `Board#turn_count`
+
+#### Problem:
 
 Student uses anything besides `Array#count?` to implement `Board#turn_count`
 
 `cells.select { |cell| cell == "X" || cell == "O" }.count`
 
-### Comment:
+#### Comment:
 
 <pre>
 Use the highest level and most expressive iterator possible to solve a problem. [`count`](http://ruby-doc.org/core-2.2.0/Array.html#method-i-count) on the cells is perfect and the rest of this method is not needed. Entire body could read:
@@ -161,15 +121,17 @@ end
 ```
 </pre>
 
-## 10. Using `%` for `Game#current_player`
+---
 
-### Problem:
+### Using `%` for `Game#current_player`
+
+#### Problem:
 
 Student uses modulo for odd or even calculation.
 
 `@board.turn_count % 2 == 0 ? @player_1 : @player_2`
 
-### Comment:
+#### Comment:
 
 <pre>
 Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-3F) or [`Integer#odd?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-odd-3F)
@@ -177,9 +139,11 @@ Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-
 `@board.turn_count.even? ? @player_1 : @player_2`
 </pre>
 
-## 11. Not using `detect` or returning out of `Game#won?` loop.
+---
 
-### Problem:
+### Not using `detect` or returning out of `Game#won?` loop.
+
+#### Problem:
 
 Student will use `each` or any other iterator but then `return` based on an `if` statement within the loop to find who has won. For example:
 
@@ -199,7 +163,7 @@ def won?
 end
 ```
 
-### Comment:
+#### Comment:
 
 <pre>
 You should never `return` from within a loop. If you need a return value from within a loop you need to use a higher level iterator or some sort of local variable. 
@@ -227,9 +191,11 @@ end
 ```
 </pre>
 
-## 12. Avoid calling `Game#won?` twice in `Game#winner`
+---
 
-### Problem:
+### Avoid calling `Game#won?` twice in `Game#winner`
+
+#### Problem:
 
 Students will make two calls to `Game#won?`, once to figure out if the game has been won, and once to get the winning combination to order to return the token or player in that position.
 
@@ -239,7 +205,7 @@ def winner
 end
 ```
 
-### Comment:
+#### Comment:
 
 <pre>
 Instead of calling `Game#won?` twice, consider using an if statement assignment. For example:
@@ -253,13 +219,13 @@ end
 If `won?` returns true, then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
 </pre>
 
-## 13. attr_accessor duplicate methods
+### 13. attr_accessor duplicate methods `Board#cells` or `Board#cells=`
 
-### Problem:
+#### Problem:
 
 Student uses attr_accessor, but redefines the methods in the class.
 
-### Comment:
+#### Comment:
 <pre>
 With `attr_accessor :cells`, this method is not needed. `attr_accessor` is a macro that automatically adds both the setter method and the getter method to your class for the selected attribute. In this case, both
 ```
@@ -276,13 +242,15 @@ end
 have been included in your class through the `attr_accessor`.
 </pre>
 
-## 14. Student checks criteria for `#valid_move?` separately
+---
 
-### Problem:
+### Student checks criteria for `Board#valid_move?` separately
+
+#### Problem:
 
 Student uses `if` statement, possibly with explicit boolean returns, to check the criteria for `#valid_move?`
 
-### Comment:
+#### Comment:
 <pre>
 Use 'and' operator (`&&`) to combine multiple logical expressions and utilize their implicit return value.
 ```
@@ -290,13 +258,15 @@ input.to_i.between?(1,9) && !taken(input)
 ```
 </pre>
 
-## 15. Using local variables to store return values
+---
 
-### Problem:
+### Using local variables to store return values in `Player#move`
+
+#### Problem:
 
 Student uses intermediate local variable (esp `#move` method) to store return value instead of just return implicit value of expression.
 
-### Comment:
+#### Comment:
 
 <pre>
 You don't need to store your return value in a local variable; just utilize the implicit return value of the expression.
@@ -308,58 +278,128 @@ end
 ```
 </pre>
 
-## 16. Using two separate conditions for integer range
+---
 
-### Problem: 
+### Using two separate conditions for integer range in Board#valid_move?
+
+#### Problem: 
 
 In `#valid_move?`, student checks validity of selected position using two different integer checks:
 `position.to_i > 0 && position.to_i < 10`
 
-### Comment:
+#### Comment:
 <pre>
 You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
 `position.between?(1,9)`
 </pre>
 
-## 17. Including `.bundle` directory
+---
 
-### Problem:
+## General
+
+### Including `.bundle` directory
+
+#### Problem:
 
 Student submits pull request with over 500 files changed because the `.bundle` directory was included.
 
-### Comment:
+#### Comment:
 __Be sure to change both references to 'student' to the correct username.__
 <pre>
 Hi @student. Unfortunately, there were some extra files included in your submission that make it impossible to review your code. Could you please remove the `.bundle` directory and resubmit?
 </pre>
 
-## 18. Excessive whitespace
+---
 
-### Problem:
+### Not using implicit return values
+
+#### Problem: 
+
+Student explicitly returns the truthyness of a boolean expression.
+
+`taken?(input) == true`
+
+#### Comment: 
+
+<pre>
+Avoid equality comparisons with boolean literals, relying instead on the implicit return value of the boolean expression.
+</pre>
+
+OR
+
+<pre>
+Avoid returning boolean literals from `if` statements, relying instead on the implicit return value of the boolean expression.
+</pre>
+
+---
+
+### Boolean ternary return values
+
+#### Problem:
+
+Student constructs a ternary that returns `true` or `false`.
+
+`cells.none? {|cell| cell == " " || cell == nil} ? true : false`
+
+#### Comment:
+
+<pre>
+Avoid using the ternary operator to return `true` and `false`. Instead, rely on the implicit boolean return value of the expression. 
+
+`cells.none? {|cell| cell == " " || cell == nil}`
+</pre>
+
+---
+
+### Use `!` negation to control the boolean return value.
+
+#### Problem:
+
+Student writes an expression that returns true when they want false and false when they want true and negates it with ternary or if statements.
+
+`cells.detect? {|cell| cell == " " || cell == nil} ? false : true`
+
+#### Comment:
+
+<pre>
+Reverse (or negate) the boolean with the `!` (bang) operator.
+
+`!cells.detect? {|cell| cell == " " || cell == nil}`
+</pre>
+
+---
+
+### Excessive whitespace
+
+#### Problem:
 
 Student leaves excessive whitespace at the end of a file
 
-### Comment:
+#### Comment:
 
 <pre>
 Look at all this whitespace... ![So much room for activities!](http://i.giphy.com/yrFrXTTTcHIY0.gif)
 </pre>
 
-## 19. Explaining distributing negation
+---
 
-### Problem:
+### Explaining distributing negation
+
+#### Problem:
 
 Student writes code utilizing bang operator that would be clearer if negation was distributed.
 
-### Comment:
+#### Comment:
 <pre>
 We can simplify this method by distributing the negation. This might be a little confusing, but `!(a || b)` <=> `!a && !b` (this property is one of [DeMorgan's Laws](https://en.wikipedia.org/wiki/De_Morgan%27s_laws)).
 </pre>
 Also provide a code example.
 
-## 20. Class instance variables
+---
 
-### Problem:
+### Class instance variables
+
+#### Problem:
 
 Student initializes an instance variable with class-level scope.
 
@@ -374,8 +414,7 @@ class Board
 end
 </pre>
 
-
-### Comment:
+#### Comment:
 <pre>
 Initializing `@cells` outside of an instance method context makes this a 'class instance variable' instead of a typical instance variable, which is probably not what you intended here. Class instance variables are only accessible through class methods. Instead, initialize your variable in the `initialize` or `reset` method.
 
