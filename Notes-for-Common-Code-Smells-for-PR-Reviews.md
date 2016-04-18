@@ -139,6 +139,21 @@ input.to_i.between?(1,9) && !taken(input)
 
 ---
 
+### Using two separate conditions for integer range in Board#valid_move?
+
+#### Problem: 
+
+In `#valid_move?`, student checks validity of selected position using two different integer checks:
+`position.to_i > 0 && position.to_i < 10`
+
+#### Comment:
+<pre>
+You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
+`position.between?(1,9)`
+</pre>
+
+---
+
 ### attr_accessor duplicate methods `Board#cells` or `Board#cells=`
 
 #### Problem:
@@ -164,19 +179,6 @@ have been included in your class through the `attr_accessor`.
 
 ---
 
-### Using two separate conditions for integer range in Board#valid_move?
-
-#### Problem: 
-
-In `#valid_move?`, student checks validity of selected position using two different integer checks:
-`position.to_i > 0 && position.to_i < 10`
-
-#### Comment:
-<pre>
-You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
-`position.between?(1,9)`
-</pre>
----
 ## game.rb
 
 ### Using `%` for `Game#current_player`
