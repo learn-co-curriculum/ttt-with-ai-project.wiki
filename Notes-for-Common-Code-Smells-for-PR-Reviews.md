@@ -123,6 +123,62 @@ end
 
 ---
 
+### Student checks criteria for `Board#valid_move?` separately
+
+#### Problem:
+
+Student uses `if` statement, possibly with explicit boolean returns, to check the criteria for `#valid_move?`
+
+#### Comment:
+<pre>
+Use 'and' operator (`&&`) to combine multiple logical expressions and utilize their implicit return value.
+```
+input.to_i.between?(1,9) && !taken(input)
+```
+</pre>
+
+---
+
+### attr_accessor duplicate methods `Board#cells` or `Board#cells=`
+
+#### Problem:
+
+Student uses attr_accessor, but redefines the methods in the class.
+
+#### Comment:
+<pre>
+With `attr_accessor :cells`, this method is not needed. `attr_accessor` is a macro that automatically adds both the setter method and the getter method to your class for the selected attribute. In this case, both
+```
+def cells
+  @cells
+end
+```
+and
+```
+def cells=(cells)
+  @cells = cells
+end
+```
+have been included in your class through the `attr_accessor`.
+</pre>
+
+---
+
+### Using two separate conditions for integer range in Board#valid_move?
+
+#### Problem: 
+
+In `#valid_move?`, student checks validity of selected position using two different integer checks:
+`position.to_i > 0 && position.to_i < 10`
+
+#### Comment:
+<pre>
+You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
+`position.between?(1,9)`
+</pre>
+---
+## game.rb
+
 ### Using `%` for `Game#current_player`
 
 #### Problem:
@@ -219,46 +275,9 @@ end
 If `won?` returns true, then and only then will the local variable `won` be assigned, otherwise, the method will just abort with a false return value. But if `won` is assigned, we can use that variable instead of calling `won?` again within the if statement.
 </pre>
 
-### 13. attr_accessor duplicate methods `Board#cells` or `Board#cells=`
-
-#### Problem:
-
-Student uses attr_accessor, but redefines the methods in the class.
-
-#### Comment:
-<pre>
-With `attr_accessor :cells`, this method is not needed. `attr_accessor` is a macro that automatically adds both the setter method and the getter method to your class for the selected attribute. In this case, both
-```
-def cells
-  @cells
-end
-```
-and
-```
-def cells=(cells)
-  @cells = cells
-end
-```
-have been included in your class through the `attr_accessor`.
-</pre>
-
 ---
 
-### Student checks criteria for `Board#valid_move?` separately
-
-#### Problem:
-
-Student uses `if` statement, possibly with explicit boolean returns, to check the criteria for `#valid_move?`
-
-#### Comment:
-<pre>
-Use 'and' operator (`&&`) to combine multiple logical expressions and utilize their implicit return value.
-```
-input.to_i.between?(1,9) && !taken(input)
-```
-</pre>
-
----
+## player.rb
 
 ### Using local variables to store return values in `Player#move`
 
@@ -276,21 +295,6 @@ def move(board)
   gets.chomp
 end
 ```
-</pre>
-
----
-
-### Using two separate conditions for integer range in Board#valid_move?
-
-#### Problem: 
-
-In `#valid_move?`, student checks validity of selected position using two different integer checks:
-`position.to_i > 0 && position.to_i < 10`
-
-#### Comment:
-<pre>
-You can simplify checking the valid integer range, and make it more semantic, by using [`Comparable#between?`](http://ruby-doc.org/core-2.2.3/Comparable.html#method-i-between-3F).
-`position.between?(1,9)`
 </pre>
 
 ---
