@@ -233,7 +233,7 @@ Here you can use [`Enumerable#detect`](http://ruby-doc.org/core-2.2.3/Enumerable
     WIN_COMBINATIONS.find do |combo|
       @board.cells[combo[0]] == @board.cells[combo[1]] &&
       @board.cells[combo[0]] == @board.cells[combo[2]] &&
-      @board.cells[combo[0]].taken?
+      @board.taken?(combo[0] + 1)
     end
   end
 ```
