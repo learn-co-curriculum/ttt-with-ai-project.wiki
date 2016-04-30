@@ -335,7 +335,9 @@ Avoid returning boolean literals from `if` statements, relying instead on the im
 
 Student constructs a ternary that returns `true` or `false`.
 
-`cells.none? {|cell| cell == " " || cell == nil} ? true : false`
+```
+cells.none? {|cell| cell == " " || cell == nil} ? true : false
+```
 
 #### Comment:
 
@@ -346,7 +348,21 @@ Avoid using the ternary operator to return `true` and `false`. Instead, rely on 
 </pre>
 
 ---
+### Returning `nil` from an if statement
 
+#### Problem:
+Student returns `nil` from an if statement.
+
+#### Comment:
+<pre>
+You do not need to explicitly return `nil` from an `if` statement; an `if` will return `nil` if the condition fails.
+```
+if @board.cells[win_combo[0]] != " "
+  @board.cells[win_combo[0]]
+end
+```
+</pre>
+---
 ### Use `!` negation to control the boolean return value.
 
 #### Problem:
