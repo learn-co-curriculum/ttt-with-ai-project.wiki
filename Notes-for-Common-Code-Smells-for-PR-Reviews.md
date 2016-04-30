@@ -201,11 +201,11 @@ Use [`Integer#even?`](http://ruby-doc.org/core-1.8.7/Integer.html#method-i-even-
 
 ---
 
-### Not using `detect` or returning out of `Game#won?` loop.
+### Not using `detect` for `Game#won?` loop.
 
 #### Problem:
 
-Student will use `each` or any other iterator but then `return` based on an `if` statement within the loop to find who has won. For example:
+Student will use `each` or any other iterator to check for a winner
 
 ```ruby
 def won?
@@ -226,28 +226,15 @@ end
 #### Comment:
 
 <pre>
-You should never `return` from within a loop. If you need a return value from within a loop you need to use a higher level iterator or some sort of local variable. 
-
-Consider this solution to a simpler problem of finding the even number in an array.
+Here you can use [`Enumerable#detect`](http://ruby-doc.org/core-2.2.3/Enumerable.html#method-i-detect) to return the winning combination or `nil` if none is found.
 
 ```ruby
-the_even_number = nil
-[1,2,3].each do |i|
-  if i.even?
-    the_even_number = i
+  def won?
+    WIN_COMBINATIONS.find do |combo|
+      @board.cells[combo[0]] == @board.cells[combo[1]] &&
+      @board.cells[combo[0]] == @board.cells[combo[2]]
+    end
   end
-end
-the_even_number
-```
-
-Instead of returning from within that loop, we flip the switch local variable `the_even_number` to the element in the array that made the if statement true. Then we leave `the_even_number` as the last line to ensure the return value. If no even numbers are present, `the_even_number` will remain nil.
-
-But better, let's just use [`Enumerable#detect`](http://ruby-doc.org/core-2.2.3/Enumerable.html#method-i-detect)
-
-```ruby
-the_even_number = [1,2,3].detect do |i|
-  i.even?
-end
 ```
 </pre>
 
