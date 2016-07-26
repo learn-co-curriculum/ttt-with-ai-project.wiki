@@ -1,3 +1,5 @@
+# Deprecated - if you want to update please see https://github.com/learn-co-curriculum/assessment-rubrics
+
 # Common Code Smells in TTT with AI Project
 
 ## bin/tictactoe
